@@ -55,7 +55,11 @@
   document.addEventListener('of:analytics', event => {
     if (loaded && getChoice() === 'accepted' && allowedEvents.has(event.detail)) {
       window.clarity('event', event.detail);
-      window.gtag('event', event.detail, { ...originParameters(), send_to: 'G-PC8WVWY5B9' });
+      const params = originParameters();
+      if (event.detail === 'whatsapp_click' && document.querySelector('.atelier.studio')) {
+        params.contact_step = event.target === document.querySelector('#next') ? 'order_review' : 'other_link';
+      }
+      window.gtag('event', event.detail, { ...params, send_to: 'G-PC8WVWY5B9' });
     }
   });
   document.addEventListener('click', event => {

@@ -1,9 +1,70 @@
 # Ogum Funfun
 
-Ateliê de guias, brajás e chicotes artesanais sob encomenda. Valores de referência e materiais a confirmar no atendimento. Fotografias de peças e imagens editoriais convivem no site.
+> Ateliê de Mauá, no ABC Paulista, que produz guias, brajás e chicotes artesanais sob encomenda e envia para todo o Brasil. O atendimento e a confirmação do pedido são pelo WhatsApp.
 
-## Navegação
-- [Coleções](https://ogumfunfun.com.br/modelos/#colecoes)
-- [Configurador](https://ogumfunfun.com.br/configurador/)
-- [Conteúdos](https://ogumfunfun.com.br/blog/)
-- [Como encomendar](https://ogumfunfun.com.br/como-encomendar/)
+## Escolha e personalização
+
+- [Ateliê Ogum Funfun](https://ogumfunfun.com.br/): catálogo e personalização.
+- [Configurador 3D de guias e brajás](https://ogumfunfun.com.br/configurador/): simule cores, miçangas, firmas, búzios e pingentes. Revise a estimativa e envie o resumo ao ateliê.
+- [Modelos e coleções](https://ogumfunfun.com.br/modelos/): compare as estruturas ou procure uma referência pelo nome.
+- [Guias de um fio](https://ogumfunfun.com.br/guias/): medidas e opções de montagem.
+- [Brajás](https://ogumfunfun.com.br/brajas/): estruturas de três e sete fios.
+- [Chicotes](https://ogumfunfun.com.br/chicotes/): orçamento próprio a partir das referências do acervo.
+- [Materiais e acabamentos](https://ogumfunfun.com.br/materiais-e-acabamentos/): contas, texturas e detalhes.
+
+## Preços de referência
+
+Valores por peça de 100 cm, contas de vidro comum e uma firma simples, sem extras e sem frete. A medida, os materiais e a montagem podem alterar a estimativa. O ateliê confirma o valor final. Fotografias e imagens ilustrativas não indicam estoque nem preço da composição mostrada.
+
+- [Guia de um fio](https://ogumfunfun.com.br/configurador/?modelo=guia-1): a partir de R$ 118.
+- [Brajá de três fios](https://ogumfunfun.com.br/configurador/?modelo=braja-3): a partir de R$ 206.
+- [Brajá de sete fios](https://ogumfunfun.com.br/configurador/?modelo=braja-7): a partir de R$ 297.
+- [Brajá de oito fios](https://ogumfunfun.com.br/configurador/?modelo=braja-8): a partir de R$ 320.
+
+## Como encomendar
+
+- [Etapas do pedido](https://ogumfunfun.com.br/como-encomendar/): da escolha à confirmação com o ateliê.
+- [Envios e prazos](https://ogumfunfun.com.br/envios-e-prazos/): produção, frete e entrega.
+- [Como medir uma guia ou um brajá](https://ogumfunfun.com.br/blog/como-medir-guia-braja/): medida da peça estendida.
+- [Comparar guia e brajás de três ou sete fios](https://ogumfunfun.com.br/blog/guia-simples-braja-tres-sete-fios/): diferenças de estrutura.
+
+## Coleções por orixá ou entidade
+
+As referências são pontos de partida para a confecção. Cores, fundamentos e usos variam entre casas e tradições. A orientação religiosa cabe à casa da pessoa que encomenda.
+
+- [Boiadeiro](https://ogumfunfun.com.br/colecoes/boiadeiro/)
+- [Dama da Noite](https://ogumfunfun.com.br/colecoes/dama-da-noite/)
+- [Egunitá](https://ogumfunfun.com.br/colecoes/egunita/)
+- [Ewá](https://ogumfunfun.com.br/colecoes/ewa/)
+- [Exu](https://ogumfunfun.com.br/colecoes/exu/)
+- [Iansã](https://ogumfunfun.com.br/colecoes/iansa/)
+- [Ibeji](https://ogumfunfun.com.br/colecoes/ibeji/)
+- [Iemanjá](https://ogumfunfun.com.br/colecoes/iemanja/)
+- [Iroko](https://ogumfunfun.com.br/colecoes/iroko/)
+- [Logunã](https://ogumfunfun.com.br/colecoes/loguna/)
+- [Logunedé](https://ogumfunfun.com.br/colecoes/logunede/)
+- [Maria Mulambo](https://ogumfunfun.com.br/colecoes/maria-mulambo/)
+- [Nanã](https://ogumfunfun.com.br/colecoes/nana/)
+- [Obá](https://ogumfunfun.com.br/colecoes/oba/)
+- [Obaluaiê](https://ogumfunfun.com.br/colecoes/obaluaie/)
+- [Odudua](https://ogumfunfun.com.br/colecoes/odudua/)
+- [Ogum](https://ogumfunfun.com.br/colecoes/ogum/)
+- [Orixá Ocô](https://ogumfunfun.com.br/colecoes/oko/)
+- [Omolu](https://ogumfunfun.com.br/colecoes/omolu/)
+- [Orunmilá](https://ogumfunfun.com.br/colecoes/orunmila/)
+- [Ossaim](https://ogumfunfun.com.br/colecoes/ossaim/)
+- [Oxaguian](https://ogumfunfun.com.br/colecoes/oxaguian/)
+- [Oxalá](https://ogumfunfun.com.br/colecoes/oxala/)
+- [Oxalufã](https://ogumfunfun.com.br/colecoes/oxalufan/)
+- [Oxóssi](https://ogumfunfun.com.br/colecoes/oxossi/)
+- [Oxum](https://ogumfunfun.com.br/colecoes/oxum/)
+- [Oxumarê](https://ogumfunfun.com.br/colecoes/oxumare/)
+- [Pombagira](https://ogumfunfun.com.br/colecoes/pombagira/)
+- [Preto Velho](https://ogumfunfun.com.br/colecoes/preto-velho/)
+- [Xangô](https://ogumfunfun.com.br/colecoes/xango/)
+
+## Optional
+
+- [Sobre o ateliê](https://ogumfunfun.com.br/sobre/)
+- [Histórias e cuidados](https://ogumfunfun.com.br/blog/)
+- [Privacidade](https://ogumfunfun.com.br/privacidade/)

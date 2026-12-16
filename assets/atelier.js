@@ -421,6 +421,20 @@ if(home){
  selectModel(models[2])
  return
 }
+// Uma jornada por montagem. Abrir a página ou girar a peça não inicia o funil.
+let started=false,completed=false
+function analytics(detail,target=document){
+ target.dispatchEvent(new CustomEvent('of:analytics',{detail,bubbles:true}))
+}
+function startPiece(){
+ if(started)return
+ started=true
+ analytics('configurator_start')
+}
+$('.choices').addEventListener('click',event=>{
+ if(event.target.closest('#models button,#swatches button,#pattern button,#refList button,#useTones,#looks button,#photos button,#parts button'))startPiece()
+},true)
+$('#details').addEventListener('change',startPiece)
 function button(parent,name,fn){
  let b=document.createElement('button');b.textContent=name;b.onclick=fn;$(parent).append(b);return b
 }
@@ -479,6 +493,8 @@ $('#browseLooks').onclick=()=>{
  reveal($('#looks button'))
 }
 const resetStyle=button('#gallery','Começar do zero',()=>{
+ analytics('configurator_reset')
+ started=completed=false
  chosen=-1
  s.threads=preset?.threads||1;s.colors=[];s.beads='confirmar';s.firm='confirmar'
  $('#beads').value=$('#finish').value='confirmar'
@@ -767,6 +783,11 @@ function show(i){
  if(invalid){show(1);reveal(invalid);invalid.reportValidity();return}
  }
  if(i!==1&&focus){focus=false;zoom=1;pitch=.14;yaw=-.12;roll=.08}
+ if(i>0)startPiece()
+ if(i===2&&!completed){
+  completed=true
+  analytics('configurator_complete')
+ }
  step=i;all('#panels>div').forEach((p,j)=>p.hidden=j!==i)
  all('.steps button').forEach((b,j)=>{b.classList.toggle('active',j===i);if(j===i)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')})
  $('#next').textContent=['Escolher detalhes','Revisar peça','Abrir WhatsApp'][i]
@@ -778,7 +799,11 @@ function show(i){
 all('.steps button').forEach((b,i)=>b.onclick=()=>show(i))
 $('#previous').onclick=()=>show(step-1)
 $('#next').onclick=()=>{if(step<2)return show(step+1)
- window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'whatsapp_click'});document.dispatchEvent(new CustomEvent('of:analytics',{detail:'whatsapp_click'}));window.open(link(false),'_blank','noopener,noreferrer')}
+ window.dataLayer=window.dataLayer||[]
+ window.dataLayer.push({event:'whatsapp_click'})
+ analytics('whatsapp_click',$('#next'))
+ window.open(link(false),'_blank','noopener,noreferrer')
+}
 $('.steps button').classList.add('active');$('.steps button').setAttribute('aria-current','step')
 update()
 })()
