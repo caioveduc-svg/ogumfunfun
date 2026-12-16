@@ -6,7 +6,7 @@ const preset=config.models?.find(m=>m.id===params.get('modelo'))
 let s={threads:preset?.threads||1,colors:[],length:100,quantity:1,beads:'confirmar',firm:'confirmar',finish:'confirmar',extras:[],entity:config.collections?.find(c=>c.slug===params.get('colecao'))?.name||'',requestId:'OF-'+Date.now().toString(36).toUpperCase()}
 let pair=params.get('cores')?.split(',')
 if(pair?.length<=4&&pair.every(k=>Object.hasOwn(palette,k)))s.colors=[...new Set(pair)]
-let pattern='A combinar',yaw=-.12,pitch=.14,zoom=1,roll=.08,drag,step=0
+let pattern='A combinar',yaw=-.12,pitch=.14,zoom=1,roll=.08,step=0
 const {sin,cos,PI}=Math,cache=new Map()
 const looks=[
  // As primeiras seis referências são do acervo enviado pelo cliente.
@@ -298,13 +298,14 @@ function draw(){
  if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d)}
  ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,w,h)
  const pendant=charm!=='Sem',offset=focus==='top'?-.87:focus==='bottom'?(pendant?1.095:.96):pendant?.2:.045
- const compact=w<500&&!home
+ const compact=!home&&matchMedia('(max-width:850px)').matches
  const scale=zoom*(focus?Math.min(w*.97,h*(compact?1.06:1.17)):Math.min(w*.587,h*(compact?(pendant?.306:.35):(pendant?.345:.404))))
  const cy=cos(yaw),sy=sin(yaw),cp=cos(pitch),sp=sin(pitch),cr=cos(roll),sr=sin(roll)
+ const centerX=w*.5-(compact&&matchMedia('(min-height:731px)').matches?18:0)
  const frame=[],midY=h*(home?.5:compact?.437:.482)
  for(const b of parts){
   const X=b.x*cy+b.z*sy,Z=b.z*cy-b.x*sy,Y=(b.y-offset)*cp-Z*sp,z=Z*cp+(b.y-offset)*sp
-  const k=scale*6/(6-z),x=w*.5+k*(X*cr-Y*sr),y=midY+k*(X*sr+Y*cr)
+  const k=scale*6/(6-z),x=centerX+k*(X*cr-Y*sr),y=midY+k*(X*sr+Y*cr)
   if(x<-k*b.h||x>w+k*b.h||y<-k*b.h||y>h+k*b.h)continue
   const tx=b.tx*cy,ty=b.ty*cp+b.tx*sy*sp
   let a=0,r=k*b.w,l=k*b.h
@@ -350,11 +351,33 @@ function draw(){
 let pending=0
 function schedule(){if(!pending)pending=requestAnimationFrame(()=>{pending=0;draw()})}
 new ResizeObserver(draw).observe(cv)
-cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);drag=e}
-cv.onpointermove=e=>{if(drag){yaw+=(e.clientX-drag.clientX)*.009;pitch-=(e.clientY-drag.clientY)*.009;drag=e;schedule()}}
-cv.onlostpointercapture=()=>drag=null
+const touches=new Map()
+const clampZoom=value=>Math.min(2.35,Math.max(.65,value))
+function gap(){
+ const [a,b]=touches.values()
+ return Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)
+}
+cv.onpointerdown=e=>{
+ if(touches.size>=2||e.button!==0)return
+ cv.setPointerCapture(e.pointerId)
+ touches.set(e.pointerId,e)
+}
+cv.onpointermove=e=>{
+ const last=touches.get(e.pointerId)
+ if(!last)return
+ const distance=touches.size===2?gap():0
+ touches.set(e.pointerId,e)
+ if(touches.size===2){
+  if(distance>2)zoom=clampZoom(zoom*gap()/distance)
+ }else{
+  yaw+=(e.clientX-last.clientX)*.009
+  pitch-=(e.clientY-last.clientY)*.009
+ }
+ schedule()
+}
+cv.onpointerup=cv.onpointercancel=cv.onlostpointercapture=e=>touches.delete(e.pointerId)
 cv.onkeydown=e=>{if(e.key.startsWith('Arrow')){e.preventDefault();yaw+=e.key==='ArrowLeft'?-.14:e.key==='ArrowRight'?.14:0;pitch+=e.key==='ArrowUp'?.14:e.key==='ArrowDown'?-.14:0;draw()}}
-all('[data-zoom]').forEach(b=>b.onclick=()=>{let v=+b.dataset.zoom;if(v)zoom=Math.max(.65,Math.min(2,zoom+v*.2));else return camera(false);draw()})
+all('[data-zoom]').forEach(b=>b.onclick=()=>{let v=+b.dataset.zoom;if(v)zoom=clampZoom(zoom+v*.2);else return camera(false);draw()})
 const pressed=(b,on)=>b.setAttribute('aria-pressed',on)
 function camera(mode){
  focus=mode;zoom=1;pitch=mode?0:.14;yaw=mode?0:-.12;roll=mode?0:.08
@@ -425,6 +448,9 @@ for(let [id,label,opts] of [
  else{el.placeholder='Opcional';el.maxLength=id==='notes'?300:70}
  el.id=id;el.value=s[id]??(el.options?el.options[0].value:'');el.oninput=()=>{s[id]=el.value;if(['finish','beads'].includes(id))chosen=-1;update(['length','finish'].includes(id))};labelEl.append(el);details.append(labelEl)
 }
+$('#cep').inputMode='numeric'
+$('#cep').autocomplete='postal-code'
+$('#name').autocomplete='name'
 $('#quality').placeholder='Se quiser especificar'
 $('#notes').placeholder='Ex.: posição dos búzios, sequência das contas ou uma medida a confirmar.'
 const unknownLength=document.createElement('label')
@@ -443,14 +469,25 @@ const gal=document.createElement('div')
 gal.id='gallery';$('#panels>div').append(gal)
 gal.innerHTML='<h3>Modelos para começar</h3><p class="hint">Escolha uma composição e adapte à orientação da sua casa. A referência escolhida acima é mantida.</p><div id="looks"></div><button class="under" id="moreLooks" aria-expanded="false">Ver os 13 modelos</button><details id="inspirations"><summary>Ver as seis fotos de inspiração</summary><div id="photos"></div></details>'
 let expandedLooks=false
+function reveal(el){
+ el.scrollIntoView({block:'start',behavior:'instant'})
+ el.focus({preventScroll:true})
+}
+$('#browseLooks').onclick=()=>{
+ expandedLooks=true
+ showLooks()
+ reveal($('#looks button'))
+}
 const resetStyle=button('#gallery','Começar do zero',()=>{
  chosen=-1
  s.threads=preset?.threads||1;s.colors=[];s.beads='confirmar';s.firm='confirmar'
  $('#beads').value=$('#finish').value='confirmar'
+ $('#customColors').value=s.customColors=''
  texture='Lisa';firmColor='';firmStyle='A combinar';firmCount=1;beadSize='Média';pattern='A combinar'
  shellPairs=1;charm=shell='Sem';metal='Dourado envelhecido';metalChosen=false
  section='Contas';focus=false;zoom=1;pitch=.14;roll=.08;yaw=-.12
  update()
+ reveal($('#models [aria-pressed=true]'))
 })
 resetStyle.className='under reset-look'
 $('#moreLooks').after(resetStyle)
@@ -461,6 +498,7 @@ function pickLook(i){
  focus=false;zoom=1;pitch=.14;roll=.08;yaw=-.12
  all('[data-camera]').forEach(el=>pressed(el,false))
  update()
+ reveal($('#models [aria-pressed=true]'))
 }
 looks.forEach(([name,,,,,,n],i)=>{
  const b=button('#looks',name,()=>pickLook(i))
@@ -588,7 +626,6 @@ const refInfo={
 function setReference(ref){
  s.entity=ref?.name||''
  $('#entity').value=s.entity
- $('#quality').value=s.quality=''
  picker.close()
  update()
 }
@@ -663,6 +700,43 @@ function message(help){
  return withOrigin(t)
 }
 function link(help){return 'https://wa.me/'+config.whatsapp+'?text='+encodeURIComponent(message(help))}
+function review(plain){
+ const box=$('#review')
+ box.replaceChildren()
+ function card(title,lines,stage,target){
+  const block=document.createElement('section')
+  const heading=document.createElement('h4')
+  heading.textContent=title
+  const edit=document.createElement('button')
+  edit.textContent='Editar'
+  edit.className='under'
+  edit.setAttribute('aria-label','Editar '+title.toLowerCase())
+  edit.onclick=()=>{show(stage);if(target)reveal($(target))}
+  block.append(heading,edit)
+  for(const line of lines.filter(Boolean)){
+   const row=document.createElement('p')
+   row.textContent=line
+   block.append(row)
+  }
+  box.append(block)
+ }
+ card('Modelo e cores',[
+  (s.threads===1?'Guia de 1 fio':'Brajá de '+s.threads+' fios')+(chosen>=0?' · '+looks[chosen][0]:''),
+  s.entity,[...s.colors,s.customColors].filter(Boolean).join(', ')||'Cores a combinar',
+  s.colors.length>1&&pattern],0)
+ card('Materiais e montagem',[
+  'Contas: '+texture+' · '+beadSize+(!$('#beads').parentElement.hidden?' · '+$('#beads').selectedOptions[0].text:''),
+  'Firmas: '+firmCount+' · '+firmStyle+(firmColor?' · '+firmColor:''),
+  shell==='Sem'?'Sem búzios':shellPairs*2+' búzios · '+shell,
+  charm==='Sem'?'Sem pingente':'Pingente: '+charm,
+  plain?'Preferência sem metal':(metalChosen||charm!=='Sem'||s.threads>1||shell!=='Sem')&&metal,
+  s.threads>1&&'Montagem: '+$('#finish').selectedOptions[0].text,
+  'Entrega da peça: '+$('#delivery').selectedOptions[0].text,
+  s.quality],1)
+ card('Medida e pedido',[
+  s.length==='unknown'?'Medida a confirmar · cálculo com 100 cm':s.length+' cm com a peça estendida',
+  Number(s.quantity)===1?'1 peça':s.quantity+' peças iguais',s.name,s.cep&&'CEP '+s.cep,s.notes],1,'#length:enabled, #quantity')
+}
 function update(repaint=true){
  paintReference()
  const plain=$('#noMetal').checked
@@ -678,26 +752,31 @@ function update(repaint=true){
  all('#pattern button').forEach(b=>{b.hidden=b.textContent==='Por fio'&&(s.threads===1||s.colors.length>s.threads);if(b.hidden&&pattern==='Por fio')pattern='Blocos'})
  all('#pattern button').forEach(b=>pressed(b,b.textContent===pattern))
  $('#names').textContent=s.colors.join(' · ')||'A combinar'
- $('#hint').textContent=s.colors.length?'Toque numa cor marcada para remover.':'Escolha até quatro cores ou deixe para combinar depois.'
+ $('#hint').textContent=s.colors.length===4?'Quatro cores selecionadas. Remova uma para trocar.':s.colors.length?'Toque numa cor marcada para remover.':'Escolha até quatro cores ou deixe para combinar depois.'
  $('#pattern').hidden=$('#distribution').hidden=s.colors.length<2
  $('.display small').textContent=s.colors.length?'SIMULAÇÃO 3D':'3D · SEM COR DEFINIDA'
  showPrices(plain)
  $('#help').href=link(true)
  $('#summary').textContent=message(false).split('Ref. OF-')[0].replaceAll('*','')
+ if(step===2)review(plain)
  if(repaint)draw()
 }
 function show(i){
  if(i===2){
  const invalid=all('#details input').find(el=>!el.validity.valid)
- if(invalid){show(1);invalid.focus();invalid.reportValidity();return}
+ if(invalid){show(1);reveal(invalid);invalid.reportValidity();return}
  }
  if(i!==1&&focus){focus=false;zoom=1;pitch=.14;yaw=-.12;roll=.08}
  step=i;all('#panels>div').forEach((p,j)=>p.hidden=j!==i)
  all('.steps button').forEach((b,j)=>{b.classList.toggle('active',j===i);if(j===i)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')})
- $('#next').textContent=['Continuar','Revisar peça','Abrir WhatsApp'][i]
- update();window.scrollTo(0,$('.studio').getBoundingClientRect().top+window.scrollY)
+ $('#next').textContent=['Escolher detalhes','Revisar peça','Abrir WhatsApp'][i]
+ $('#previous').hidden=i===0
+ $('#previous').textContent=i===1?'Voltar ao modelo':'Voltar aos detalhes'
+ $('#refBox').hidden=i!==0
+ update();reveal(i===0?$('#openRef'):$('.steps .active'))
 }
 all('.steps button').forEach((b,i)=>b.onclick=()=>show(i))
+$('#previous').onclick=()=>show(step-1)
 $('#next').onclick=()=>{if(step<2)return show(step+1)
  window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'whatsapp_click'});document.dispatchEvent(new CustomEvent('of:analytics',{detail:'whatsapp_click'}));window.open(link(false),'_blank','noopener,noreferrer')}
 $('.steps button').classList.add('active');$('.steps button').setAttribute('aria-current','step')

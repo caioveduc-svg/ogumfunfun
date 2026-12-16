@@ -324,3 +324,89 @@ canvas:active{cursor:grabbing}
  .studio #unitInfo{font-size:12px}
 }
 @media(max-width:350px){#looks{grid-template-columns:repeat(2,1fr)}.studio .order{gap:5px}.studio .order strong{font-size:23px}}
+
+/* Configurador – navegação, seleção e revisão */
+.of-config{overscroll-behavior-y:none;overflow-x:clip}
+.studio{--viewer:0px;--accent:#775234;--wash:#f4ecdf;--panel:#fffcf6}
+.studio .choices{min-width:0;padding-inline:clamp(22px,3.1vw,54px)}
+.studio .choices h1{font-size:clamp(44px,4.1vw,68px)}
+.studio .display .atelier-view{min-height:0;height:100svh;max-height:1000px}
+.studio .display small,.studio .spin{background:#fffcf6cc;padding:7px 11px;border-radius:24px}
+.studio .view-tools button{min-width:44px;height:44px}
+.studio button:focus-visible,.studio a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.studio .steps{gap:6px;border:0}
+.studio .steps button{flex:1;min-height:46px;border-bottom:3px solid var(--edge);font-size:15px;white-space:nowrap;padding:8px 3px}
+.studio .steps button:first-child{flex:1.45}
+.studio .steps button.active{color:var(--ink);border-color:var(--accent);font-weight:700}
+.studio :is(button,input,select,textarea,a,summary){scroll-margin-block:calc(var(--viewer) + 15px) 110px}
+.model-heading{display:flex;align-items:center;justify-content:space-between;margin:14px 0 8px}
+.model-heading h3{margin:0}
+.studio .under,.studio summary{min-height:44px;line-height:1.35;padding-block:11px;cursor:pointer}
+.studio #models button,.studio #pattern button,#groups button{min-height:44px}
+.studio #models button[aria-pressed=true],.studio #pattern button[aria-pressed=true],.studio #groups button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.studio #swatches{grid-template-columns:repeat(auto-fit,minmax(44px,1fr));gap:6px}
+.studio #swatches button{width:100%;height:46px;aspect-ratio:auto;border-radius:9px;background-clip:content-box!important;padding:6px;box-shadow:inset 0 0 0 1px var(--edge)}
+.studio #swatches button[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:-2px}
+.studio #swatches button[aria-pressed=true]::after{content:'✓';display:block;width:19px;line-height:19px;margin:auto;background:white;color:#392b21;font-weight:700;border-radius:50%;font-size:14px}
+.studio #looks button{background:var(--panel);border:1px solid var(--edge);padding-bottom:10px;overflow-wrap:anywhere}
+.studio #looks img{border-radius:8px 8px 0 0}
+.studio #looks .from-price{float:none;font:600 13px/1.25 var(--sans);padding:0 3px}
+.studio .order{padding:13px 0 calc(13px + env(safe-area-inset-bottom));box-shadow:0 -12px 18px -8px #4d341421;margin-bottom:0}
+.studio .order .primary{font-weight:600;min-height:50px}
+.studio #previous{margin-right:20px}
+#review section{display:grid;grid-template-columns:1fr auto;align-items:center;padding:10px 16px 16px;border:1px solid var(--edge);background:var(--panel);border-radius:10px;margin-bottom:12px;overflow-wrap:anywhere}
+#review h4{font:600 17px/1.25 var(--sans);margin:0}
+#review p{grid-column:1/-1;font-size:16px;line-height:1.45;margin-top:3px}
+.message-preview{border-bottom:1px solid var(--edge);padding-bottom:6px}
+.studio #summary{padding:14px;background:var(--wash);border-radius:8px}
+.studio #details label:has(input[type=checkbox]){display:flex;align-items:center;gap:9px;min-height:44px}
+.studio #details input[type=checkbox]{width:20px;height:20px;flex:none}
+.studio #parts .pick button{min-height:48px;font-size:14px}
+@media(hover:hover){
+ .studio :is(#models,#looks,#pattern,#parts,#swatches) button:not([aria-pressed=true]):hover{box-shadow:inset 0 0 0 1px var(--accent)}
+ .studio .under:hover{text-decoration-thickness:2px}
+}
+@media(max-width:850px){
+ .studio{--viewer:clamp(184px,32svh,350px)}
+ .studio .display{position:sticky;top:0;box-shadow:0 5px 12px #42261212}
+ .studio .display .atelier-view{height:var(--viewer)}
+ .studio .display small{top:9px;left:10px;font-size:10px}
+ .studio .display .spin{top:auto;bottom:8px;left:9px;right:auto;font-size:12px;padding:4px 8px}
+ .studio .display .spin svg{width:20px}
+ .studio .display .view-tools{flex-direction:column;top:50%;bottom:auto;right:6px;transform:translateY(-50%);border-radius:20px;padding:2px}
+ .studio .view-tools button,.studio .view-tools button.closeup{height:44px;width:48px;padding:0}
+ .studio .choices{padding:14px clamp(14px,4vw,24px) 22px}
+ .studio .choices h1{font-size:38px;margin:0 0 12px}
+ .studio .steps button{font-size:14px}
+ .studio #swatches{grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+ .studio #models button{font-size:14px;min-height:48px}
+ .studio #models svg{width:34px;flex-shrink:1}
+ .studio .order{margin-inline:-4vw;padding:10px 4vw calc(10px + env(safe-area-inset-bottom));gap:6px}
+ .studio .order .primary{font-size:15px;padding:10px;min-width:47%}
+ .studio #total{font-size:clamp(21px,6vw,28px)}
+ .studio #unitInfo{font-size:12px}
+ .studio #groups button{font-size:14px}
+ .studio #parts #textures,.studio #parts #charms{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .studio #refTones button{min-height:44px}
+ .studio #refName{font-size:21px}
+ .studio #openRef{gap:8px}
+ .studio .view-tools button.closeup{font-size:12px}
+}
+@media(max-width:850px) and (max-height:730px){
+ .studio .display .view-tools{flex-direction:row;top:auto;bottom:5px;transform:none}
+ .studio .display .spin{display:none}
+}
+@media(max-width:850px) and (max-height:540px){
+ .studio{--viewer:0px}
+ .studio .display{position:relative}
+ .studio .display .atelier-view{height:220px}
+ .studio .order{position:sticky}
+}
+@media(max-width:370px){
+ .studio .steps button,.studio #groups button{font-size:12px}
+ .studio #models svg{display:none}
+ .studio #looks{grid-template-columns:1fr 1fr}
+ .studio #swatches{grid-template-columns:repeat(5,1fr)}
+ .studio .order .primary{font-size:14px;padding:8px}
+ .studio #previous{margin-right:10px}
+}
